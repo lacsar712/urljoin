@@ -1,8 +1,16 @@
 package ujoin
 
-import "path"
+import "net/url"
 
-// JoinURL joins base URL and ref using path.Join (breaks scheme).
+// JoinURL joins base URL and ref.
 func JoinURL(base, ref string) string {
-	return path.Join(base, ref)
+	u, err := url.Parse(base)
+	if err != nil {
+		return base
+	}
+	rel, err := url.Parse(ref)
+	if err != nil {
+		return base
+	}
+	return u.ResolveReference(rel).String()
 }
